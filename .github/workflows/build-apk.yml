@@ -13,8 +13,6 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
       - name: Create Android Project
         run: |
           mkdir -p app/src/main/java/com/daamfanni/app
@@ -81,6 +79,7 @@ jobs:
           EOF
       - name: Build APK
         run: |
+          echo "ANDROID_HOME=$ANDROID_HOME" >> $GITHUB_ENV
           gradle wrapper --gradle-version 8.2
           ./gradlew assembleDebug
       - name: Upload APK
