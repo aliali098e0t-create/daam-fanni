@@ -1,0 +1,17 @@
+{
+  "name": "daam-fanni-server",
+  "version": "1.0.0",
+  "description": "خادم إشارات «دعم فني» — يدير الرموز المؤقتة ويمرر رسائل WebRTC فقط",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  },
+  "license": "UNLICENSED",
+  "private": true
+}

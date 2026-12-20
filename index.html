@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2b0a6b">
+<title>دعم فني — موقع المشرف</title>
+<style>
+:root{
+  --violet:#2b0a6b; --purple:#5b2be0; --pink:#ff2e93; --orange:#ff6a3d; --yellow:#ffd60a;
+  --cyan:#00e5ff; --green:#19e68c; --red:#ff3b57; --ink:#1b0b3b; --muted:#6c5f8f;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%}
+body{
+  font-family:system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Naskh Arabic","Noto Sans Arabic",sans-serif;
+  color:#fff;
+  background:linear-gradient(160deg,var(--violet) 0%,#7a1fa2 45%,var(--pink) 80%,var(--orange) 100%) fixed;
+  padding:max(16px,env(safe-area-inset-top)) 16px 32px;
+}
+.wrap{max-width:560px;margin:0 auto}
+header{display:flex;align-items:center;gap:14px;margin:8px 4px 18px}
+.logo{width:64px;height:64px;border-radius:20px;background:var(--yellow);display:grid;place-items:center;font-size:34px;box-shadow:0 8px 0 rgba(0,0,0,.25)}
+h1{margin:0;font-size:32px;font-weight:900;letter-spacing:.3px}
+header p{margin:2px 0 0;opacity:.85;font-size:15px}
+.card{background:#fff;color:var(--ink);border-radius:28px;padding:22px;box-shadow:0 14px 0 rgba(0,0,0,.18)}
+.card h2{margin:0 0 6px;font-size:22px;font-weight:900}
+.card p.lead{margin:0 0 16px;color:var(--muted);font-size:15px;line-height:1.7}
+label{display:block;font-weight:700;margin:0 0 6px;font-size:14px}
+input{
+  width:100%;border:3px solid #e6defa;border-radius:18px;padding:15px 16px;font-size:18px;
+  font-family:inherit;color:var(--ink);background:#faf8ff;outline:none
+}
+input:focus{border-color:var(--purple);background:#fff}
+#code{font-size:40px;font-weight:900;text-align:center;letter-spacing:.35em;padding-inline-start:.35em;direction:ltr;font-variant-numeric:tabular-nums}
+.btn{
+  display:block;width:100%;margin-top:14px;border:0;border-radius:20px;padding:16px;font-size:19px;font-weight:900;
+  font-family:inherit;cursor:pointer;color:var(--ink);background:var(--yellow);box-shadow:0 6px 0 #c9a600;
+  transition:transform .08s, box-shadow .08s
+}
+.btn:active{transform:translateY(5px);box-shadow:0 1px 0 #c9a600}
+.btn.pink{background:var(--pink);color:#fff;box-shadow:0 6px 0 #b8005f}
+.btn.pink:active{box-shadow:0 1px 0 #b8005f}
+.btn.red{background:var(--red);color:#fff;box-shadow:0 6px 0 #a80f28}
+.btn.red:active{box-shadow:0 1px 0 #a80f28}
+.btn.cyan{background:var(--cyan);box-shadow:0 6px 0 #009db0}
+.btn.cyan:active{box-shadow:0 1px 0 #009db0}
+.btn.small{display:inline-block;width:auto;margin:0;padding:12px 16px;font-size:16px;border-radius:16px}
+.btn[disabled]{opacity:.4;pointer-events:none}
+.msg{min-height:24px;margin:12px 2px 0;font-weight:700;font-size:15px}
+.msg.err{color:var(--red)} .msg.ok{color:#0a9a5c}
+.hidden{display:none!important}
+.notice{
+  margin-top:16px;background:rgba(255,255,255,.16);border:2px dashed rgba(255,255,255,.5);
+  border-radius:20px;padding:12px 14px;font-size:14px;line-height:1.7
+}
+.status{display:flex;align-items:center;gap:10px;background:#fff;color:var(--ink);border-radius:20px;padding:12px 16px;font-weight:800;box-shadow:0 8px 0 rgba(0,0,0,.18)}
+.dot{width:14px;height:14px;border-radius:50%;background:var(--yellow);flex:none;animation:pulse 1.2s infinite}
+.dot.on{background:var(--green);animation:none} .dot.bad{background:var(--red);animation:none}
+@keyframes pulse{50%{opacity:.35;transform:scale(.8)}}
+.stage{margin-top:14px;background:#000;border-radius:24px;overflow:hidden;position:relative;border:4px solid #fff;min-height:220px;display:grid;place-items:center}
+video{width:100%;max-height:68vh;background:#000;display:block;object-fit:contain}
+.stage .ph{position:absolute;inset:0;display:grid;place-items:center;color:#cbbcf5;font-weight:700;padding:20px;text-align:center;pointer-events:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.row .btn{flex:1;min-width:120px;margin-top:0}
+.nav{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.nav .btn{margin-top:0;padding:13px 6px;font-size:16px}
+.badge{display:inline-block;background:var(--ink);color:#fff;border-radius:12px;padding:3px 10px;font-size:13px;margin-inline-start:6px}
+.badge.on{background:#0a9a5c}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">🛟</div>
+    <div><h1>دعم فني</h1><p>مساعدة عن بُعد — بموافقة صاحب الهاتف فقط</p></div>
+  </header>
+
+  <!-- تسجيل الدخول -->
+  <section id="s-login" class="card">
+    <h2>دخول المشرف</h2>
+    <p class="lead">أدخل كلمة المرور التي ضبطتها في الخادم.</p>
+    <form id="f-login" autocomplete="off">
+      <label for="pw">كلمة المرور</label>
+      <input id="pw" type="password" autocomplete="current-password" required>
+      <button class="btn" type="submit">دخول</button>
+    </form>
+    <div id="login-msg" class="msg"></div>
+  </section>
+
+  <!-- إدخال الرمز -->
+  <section id="s-join" class="card hidden">
+    <h2>رمز المساعدة</h2>
+    <p class="lead">اطلب من صاحب الهاتف الضغط على «طلب مساعدة» وإرسال الرمز المكوّن من 6 أرقام.</p>
+    <form id="f-join" autocomplete="off">
+      <input id="code" inputmode="numeric" pattern="[0-9]*" maxlength="12" placeholder="••••••" autocomplete="one-time-code" required>
+      <button class="btn pink" type="submit">اتصال</button>
+    </form>
+    <div id="join-msg" class="msg"></div>
+  </section>
+
+  <!-- الجلسة -->
+  <section id="s-session" class="hidden">
+    <div class="status"><span id="dot" class="dot"></span><span id="status-text">جارٍ التحضير…</span></div>
+    <div class="stage">
+      <video id="video" autoplay playsinline muted></video>
+      <div id="ph" class="ph">بانتظار موافقة صاحب الهاتف…</div>
+    </div>
+    <div class="row">
+      <button id="btn-ctl" class="btn cyan" disabled>طلب التحكم</button>
+      <button id="btn-touch" class="btn" disabled>وضع اللمس: متوقف</button>
+    </div>
+    <div class="nav">
+      <button class="btn small" data-nav="back" disabled>↩ رجوع</button>
+      <button class="btn small" data-nav="home" disabled>⌂ الرئيسية</button>
+      <button class="btn small" data-nav="recents" disabled>▭ التطبيقات</button>
+    </div>
+    <button id="btn-end" class="btn red">إنهاء الجلسة</button>
+    <div id="sess-msg" class="msg" style="color:#fff"></div>
+  </section>
+
+  <div class="notice">
+    🔒 لا تطلب من صاحب الهاتف أي كلمة مرور أو رمز بنكي أو رمز تحقق. الشاشة لا تُسجَّل ولا تُحفظ، وصاحب الهاتف يستطيع إيقاف المشاركة في أي لحظة.
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var WS_URL = (location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host + '/ws/admin';
+
+  var ws = null, pc = null, dc = null;
+  var cands = [], remoteSet = false, queue = Promise.resolve();
+  var controlOn = false, touchMode = false, inSession = false;
+
+  function show(name) {
+    ['login', 'join', 'session'].forEach(function (n) { $('s-' + n).classList.toggle('hidden', n !== name); });
+  }
+  function msg(id, text, kind) { var e = $(id); e.textContent = text || ''; if (id !== 'sess-msg') e.className = 'msg ' + (kind || ''); }
+  function send(o) { if (ws && ws.readyState === 1) ws.send(JSON.stringify(o)); }
+  function digits(s) { // يحوّل الأرقام العربية ٠-٩ والفارسية إلى لاتينية ويحذف ما سواها
+    return String(s).replace(/[\u0660-\u0669]/g, function (c) { return c.charCodeAt(0) - 0x660; })
+                    .replace(/[\u06F0-\u06F9]/g, function (c) { return c.charCodeAt(0) - 0x6F0; })
+                    .replace(/\D/g, '');
+  }
+  function setStatus(text, kind) {
+    $('status-text').textContent = text;
+    $('dot').className = 'dot' + (kind ? ' ' + kind : '');
+  }
+
+  // ---------------------------------------------------------------- الاتصال بالخادم
+  function openWs() {
+    return new Promise(function (resolve, reject) {
+      if (ws && ws.readyState === 1) return resolve();
+      try { ws = new WebSocket(WS_URL); } catch (e) { return reject(e); }
+      var sock = ws;
+      sock.onopen = function () { resolve(); };
+      sock.onerror = function () { reject(new Error('ws')); };
+      sock.onmessage = function (e) { var m; try { m = JSON.parse(e.data); } catch (_) { return; } onServer(m); };
+      sock.onclose = function () {
+        if (sock !== ws) return;
+        ws = null; cleanupPeer();
+        if ($('s-login').classList.contains('hidden')) {
+          inSession = false; show('login');
+          msg('login-msg', 'انقطع الاتصال بالخادم. سجّل الدخول من جديد.', 'err');
+        }
+      };
+    });
+  }
+
+  $('f-login').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    msg('login-msg', 'جارٍ الاتصال… (قد يستغرق الأمر دقيقة إن كان الخادم نائماً)', '');
+    openWs().then(function () { send({ type: 'login', password: $('pw').value }); })
+            .catch(function () { msg('login-msg', 'تعذّر الاتصال بالخادم.', 'err'); });
+  });
+
+  $('f-join').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var code = digits($('code').value);
+    if (code.length !== 6) return msg('join-msg', 'الرمز يتكوّن من 6 أرقام.', 'err');
+    msg('join-msg', 'جارٍ التحقق…', '');
+    send({ type: 'join', code: code });
+  });
+
+  $('code').addEventListener('input', function () { this.value = digits(this.value).slice(0, 6); });
+
+  function onServer(m) {
+    switch (m.type) {
+      case 'login_ok':
+        $('pw').value = ''; show('join'); msg('join-msg', '', ''); break;
+      case 'login_failed': msg('login-msg', m.message, 'err'); break;
+      case 'need_login': show('login'); break;
+      case 'join_failed': msg('join-msg', m.message, 'err'); break;
+      case 'joined':
+        inSession = true; $('code').value = '';
+        startPeer(m.iceServers || []);
+        show('session'); resetSessionUi();
+        setStatus('بانتظار موافقة صاحب الهاتف…', ''); break;
+      case 'granted':
+        setStatus('تمت الموافقة. جارٍ بدء البث…', ''); $('ph').textContent = 'جارٍ بدء البث…'; break;
+      case 'signal':
+        queue = queue.then(function () { return onSignal(m.data); }).catch(function () {}); break;
+      case 'ended': endLocal(reasonText(m.reason)); break;
+    }
+  }
+
+  function reasonText(r) {
+    return ({
+      denied: 'رفض صاحب الهاتف الطلب.',
+      helper_left: 'أنهى صاحب الهاتف الجلسة.',
+      consent_timeout: 'انتهت مهلة الموافقة.',
+      max_time: 'انتهت المدة القصوى للجلسة.',
+      admin_left: 'انقطع اتصالك.'
+    })[r] || 'انتهت الجلسة.';
+  }
+
+  // ---------------------------------------------------------------- WebRTC
+  function startPeer(iceServers) {
+    cleanupPeer();
+    pc = new RTCPeerConnection({ iceServers: iceServers });
+    pc.onicecandidate = function (e) { if (e.candidate) send({ type: 'signal', data: { candidate: e.candidate.toJSON() } }); };
+    pc.ontrack = function (e) {
+      var v = $('video');
+      v.srcObject = e.streams[0] || new MediaStream([e.track]);
+      var p = v.play(); if (p && p.catch) p.catch(function () {});
+    };
+    pc.ondatachannel = function (e) {
+      dc = e.channel;
+      dc.onopen = function () { $('btn-ctl').disabled = false; };
+      dc.onmessage = onChannel;
+      dc.onclose = function () { setControl(false); $('btn-ctl').disabled = true; };
+    };
+    pc.onconnectionstatechange = function () {
+      var s = pc && pc.connectionState;
+      if (s === 'connected') { setStatus('متصل — تشاهد الشاشة الآن', 'on'); $('ph').classList.add('hidden'); }
+      else if (s === 'connecting') setStatus('جارٍ الاتصال…', '');
+      else if (s === 'disconnected') setStatus('الاتصال ضعيف…', '');
+      else if (s === 'failed') { setStatus('فشل الاتصال بين الجهازين', 'bad'); msg('sess-msg', 'قد تحتاج إلى خادم TURN (راجع الدليل).'); }
+    };
+  }
+
+  function onSignal(d) {
+    if (!pc || !d) return Promise.resolve();
+    if (d.sdp) {
+      return pc.setRemoteDescription({ type: d.sdp.type, sdp: d.sdp.sdp }).then(function () {
+        remoteSet = true;
+        var c = cands; cands = [];
+        return Promise.all(c.map(function (x) { return pc.addIceCandidate(x).catch(function () {}); }));
+      }).then(function () { return pc.createAnswer(); })
+        .then(function (a) { return pc.setLocalDescription(a).then(function () { return a; }); })
+        .then(function (a) { send({ type: 'signal', data: { sdp: { type: a.type, sdp: a.sdp } } }); });
+    }
+    if (d.candidate) {
+      if (remoteSet) return pc.addIceCandidate(d.candidate).catch(function () {});
+      cands.push(d.candidate);
+    }
+    return Promise.resolve();
+  }
+
+  function cleanupPeer() {
+    try { if (dc) dc.close(); } catch (_) {}
+    try { if (pc) pc.close(); } catch (_) {}
+    dc = null; pc = null; cands = []; remoteSet = false; queue = Promise.resolve();
+    var v = $('video'); v.srcObject = null;
+  }
+
+  // ---------------------------------------------------------------- التحكم المحدود
+  function onChannel(e) {
+    var m; try { m = JSON.parse(e.data); } catch (_) { return; }
+    if (m.t === 'control') {
+      setControl(!!m.on);
+      if (m.on) msg('sess-msg', 'وافق صاحب الهاتف على التحكم.');
+      else if (m.reason === 'a11y') msg('sess-msg', 'صاحب الهاتف لم يفعّل خدمة التحكم في إعدادات إمكانية الوصول بعد.');
+      else if (m.reason === 'declined') msg('sess-msg', 'رفض صاحب الهاتف طلب التحكم.');
+      else msg('sess-msg', 'تم إيقاف التحكم.');
+    }
+  }
+  function sendCtl(o) { if (dc && dc.readyState === 'open') dc.send(JSON.stringify(o)); }
+
+  function setControl(on) {
+    controlOn = on;
+    $('btn-ctl').textContent = on ? 'إيقاف التحكم' : 'طلب التحكم';
+    $('btn-touch').disabled = !on;
+    document.querySelectorAll('[data-nav]').forEach(function (b) { b.disabled = !on; });
+    if (!on) { touchMode = false; }
+    refreshTouch();
+  }
+  function refreshTouch() {
+    $('btn-touch').textContent = 'وضع اللمس: ' + (touchMode ? 'يعمل' : 'متوقف');
+    $('video').style.touchAction = (touchMode && controlOn) ? 'none' : 'auto';
+  }
+
+  $('btn-ctl').addEventListener('click', function () {
+    if (controlOn) sendCtl({ t: 'release_control' });
+    else { sendCtl({ t: 'request_control' }); msg('sess-msg', 'أُرسل طلب التحكم. بانتظار موافقة صاحب الهاتف…'); }
+  });
+  $('btn-touch').addEventListener('click', function () { touchMode = !touchMode; refreshTouch(); });
+  document.querySelectorAll('[data-nav]').forEach(function (b) {
+    b.addEventListener('click', function () { if (controlOn) sendCtl({ t: b.getAttribute('data-nav') }); });
+  });
+
+  var video = $('video'), down = null;
+  function norm(e, clamp) {
+    var r = video.getBoundingClientRect(), vw = video.videoWidth, vh = video.videoHeight;
+    if (!vw || !vh) return null;
+    var sc = Math.min(r.width / vw, r.height / vh), w = vw * sc, h = vh * sc;
+    var ox = r.left + (r.width - w) / 2, oy = r.top + (r.height - h) / 2;
+    var x = (e.clientX - ox) / w, y = (e.clientY - oy) / h;
+    if (clamp) return { x: Math.min(1, Math.max(0, x)), y: Math.min(1, Math.max(0, y)) };
+    if (x < 0 || x > 1 || y < 0 || y > 1) return null;
+    return { x: x, y: y };
+  }
+  video.addEventListener('pointerdown', function (e) {
+    if (!(touchMode && controlOn)) return;
+    var p = norm(e, false); if (!p) return;
+    down = { p: p, x: e.clientX, y: e.clientY, t: performance.now() };
+    try { video.setPointerCapture(e.pointerId); } catch (_) {}
+    e.preventDefault();
+  });
+  video.addEventListener('pointerup', function (e) {
+    if (!down) return;
+    var d = down; down = null;
+    var p = norm(e, true) || d.p, dt = performance.now() - d.t;
+    var dist = Math.hypot(e.clientX - d.x, e.clientY - d.y);
+    if (dist < 14) sendCtl({ t: 'tap', x: d.p.x, y: d.p.y, ms: dt > 450 ? Math.min(Math.round(dt), 1500) : 50 });
+    else sendCtl({ t: 'swipe', x1: d.p.x, y1: d.p.y, x2: p.x, y2: p.y, ms: Math.max(120, Math.min(Math.round(dt), 1500)) });
+  });
+  video.addEventListener('pointercancel', function () { down = null; });
+
+  // ---------------------------------------------------------------- إنهاء
+  function resetSessionUi() {
+    setControl(false);
+    $('btn-ctl').disabled = true;
+    $('ph').classList.remove('hidden'); $('ph').textContent = 'بانتظار موافقة صاحب الهاتف…';
+    msg('sess-msg', '');
+  }
+  function endLocal(text) {
+    inSession = false; cleanupPeer(); setControl(false);
+    show('join'); msg('join-msg', text, 'ok');
+  }
+  $('btn-end').addEventListener('click', function () { send({ type: 'end' }); endLocal('تم إنهاء الجلسة.'); });
+  window.addEventListener('pagehide', function () { if (inSession) send({ type: 'end' }); });
+})();
+</script>
+</body>
+</html>
