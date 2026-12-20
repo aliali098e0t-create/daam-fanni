@@ -97,6 +97,7 @@ video{width:100%;max-height:68vh;background:#000;display:block;object-fit:contai
       <button class="btn pink" type="submit">اتصال</button>
     </form>
     <div id="join-msg" class="msg"></div>
+    <button id="btn-logout" class="btn small" style="margin-top:8px;background:#e6defa;box-shadow:none" type="button">تسجيل الخروج من هذا الهاتف</button>
   </section>
 
   <!-- الجلسة -->
@@ -184,13 +185,27 @@ video{width:100%;max-height:68vh;background:#000;display:block;object-fit:contai
     send({ type: 'join', code: code });
   });
 
+  // دخول تلقائي إن كان الهاتف متذكَّراً
+  try {
+    var saved = localStorage.getItem('dfToken');
+    if (saved) {
+      msg('login-msg', 'جارٍ الدخول… (قد يستغرق دقيقة إن كان الخادم نائماً)', '');
+      openWs().then(function () { send({ type: 'login', token: saved }); })
+              .catch(function () { msg('login-msg', 'تعذّر الاتصال بالخادم.', 'err'); });
+    }
+  } catch (_) {}
+
   $('code').addEventListener('input', function () { this.value = digits(this.value).slice(0, 6); });
 
   function onServer(m) {
     switch (m.type) {
       case 'login_ok':
+        if (m.token) { try { localStorage.setItem('dfToken', m.token); } catch (_) {} }
         $('pw').value = ''; show('join'); msg('join-msg', '', ''); break;
-      case 'login_failed': msg('login-msg', m.message, 'err'); break;
+      case 'login_failed':
+        if (m.expired) { try { localStorage.removeItem('dfToken'); } catch (_) {} show('login'); msg('login-msg', '', ''); }
+        else msg('login-msg', m.message, 'err');
+        break;
       case 'need_login': show('login'); break;
       case 'join_failed': msg('join-msg', m.message, 'err'); break;
       case 'joined':
@@ -340,6 +355,10 @@ video{width:100%;max-height:68vh;background:#000;display:block;object-fit:contai
     inSession = false; cleanupPeer(); setControl(false);
     show('join'); msg('join-msg', text, 'ok');
   }
+  $('btn-logout').addEventListener('click', function () {
+    try { localStorage.removeItem('dfToken'); } catch (_) {}
+    location.reload();
+  });
   $('btn-end').addEventListener('click', function () { send({ type: 'end' }); endLocal('تم إنهاء الجلسة.'); });
   window.addEventListener('pagehide', function () { if (inSession) send({ type: 'end' }); });
 })();

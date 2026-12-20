@@ -87,6 +87,20 @@ function iceServers() {
   return list;
 }
 
+// رمز دخول يدوم 30 يوماً ليتذكر الموقع هاتف المشرف (موقّع بكلمة المرور، فتغييرها يُبطله)
+function makeToken() {
+  const exp = Date.now() + 30 * 24 * 3600 * 1000;
+  const sig = crypto.createHmac('sha256', ADMIN_PASSWORD).update('t' + exp).digest('hex');
+  return exp + '.' + sig;
+}
+function checkToken(t) {
+  if (typeof t !== 'string' || t.length > 200) return false;
+  const [exp, sig] = t.split('.');
+  if (!exp || !sig || !(Number(exp) > Date.now())) return false;
+  const good = crypto.createHmac('sha256', ADMIN_PASSWORD).update('t' + exp).digest('hex');
+  return sig.length === good.length && crypto.timingSafeEqual(Buffer.from(sig), Buffer.from(good));
+}
+
 function send(ws, obj) {
   if (ws && ws.readyState === 1) ws.send(JSON.stringify(obj));
 }
@@ -183,7 +197,12 @@ function onAdmin(ws, m) {
     if (typeof m.password === 'string' && safeEqual(m.password, ADMIN_PASSWORD)) {
       loginLimiter.clear(ws.ip);
       ws.authed = true;
-      return send(ws, { type: 'login_ok' });
+      return send(ws, { type: 'login_ok', token: makeToken() });
+    }
+    if (m.token !== undefined) {
+      if (checkToken(m.token)) { ws.authed = true; return send(ws, { type: 'login_ok' }); }
+      loginLimiter.fail(ws.ip);
+      return send(ws, { type: 'login_failed', message: '', expired: true });
     }
     loginLimiter.fail(ws.ip);
     return send(ws, { type: 'login_failed', message: 'كلمة المرور غير صحيحة.' });
